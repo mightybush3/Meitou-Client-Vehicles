@@ -11,8 +11,8 @@ ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 command -v cygpath >/dev/null && ROOT=$(cygpath -m "$ROOT")
 
 VF_CLONE=${VF_CLONE:-$ROOT/../Meitou-Harness/upstream/VehicleFramework}
-VF_COMMIT=${VF_COMMIT:-v0.4.3}
-REF=${MEITOU_REF_DIR:-${USERPROFILE:-$HOME}/.nuget/packages/meitou.references/0.49.1/assemblies/net11.0/ref}
+VF_COMMIT=${VF_COMMIT:-v0.5.1}
+REF=${MEITOU_REF_DIR:-${USERPROFILE:-$HOME}/.nuget/packages/meitou.references/0.50.0/assemblies/net11.0/ref}
 OUT="$ROOT/upstream-build"
 SRC="$OUT/src"
 

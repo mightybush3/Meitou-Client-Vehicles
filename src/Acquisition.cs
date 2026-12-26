@@ -126,5 +126,5 @@ public static class Acquisition
     /// The <c>profitability</c> that prices a crafted item at <paramref name="value"/>. The game ignores the <c>value</c> of an
     /// item with ingredients: it is worth their price times (1 + profitability). Never below 0, so never under its materials.
     /// </summary>
-    public static float Profitability(int value, int materials) => materials > 0 ? MathF.Max(0, (float)value / materials - 1) : 0;
+    public static float Profitability(int value, float materials) => materials > 0 ? MathF.Max(0, value / materials - 1) : 0;
 }

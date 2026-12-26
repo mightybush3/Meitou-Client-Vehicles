@@ -12,7 +12,8 @@ command -v cygpath >/dev/null && H=$(cygpath -m "$H")
 WORK=${1:?usage: run.sh <work folder> <save folder>...}
 shift
 [ $# -gt 0 ] || { echo "usage: run.sh <work folder> <save folder>..." >&2; exit 2; }
-GAME=${MEITOU_GAME_DIR:?set MEITOU_GAME_DIR to the Meitou version folder (0.49.1)}
+GAME=${MEITOU_GAME_DIR:?set MEITOU_GAME_DIR to the Meitou version folder}
+export MeitouGameDir="$GAME"
 VF_DIR=${VF_DIR:-$H/upstream-build/VehicleFramework}
 
 dotnet build "$H/MeitouVehicles.csproj" -c Release --nologo -v q

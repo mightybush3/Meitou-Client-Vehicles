@@ -7,7 +7,8 @@ namespace MeitouVehicles;
 
 /// <summary>
 /// The records behind <see cref="Acquisition"/>, made in the data phase after the components' own items: the kit, recipes, two
-/// benches, researches, blueprints and shop entries. Vanilla records only gain references of ours.
+/// benches, researches, blueprints and shop entries. Vanilla records only gain references of ours. Prices are set after every
+/// mod's data, in the late pass (<see cref="Price"/>).
 /// </summary>
 internal static class AcquisitionData
 {
@@ -54,17 +55,33 @@ internal static class AcquisitionData
         change.Ints["production time"] = supply.Hours;
         change.Bools["trade item"] = true;
         change.References["ingredients"] = [Counted(supply.First, 100), Counted(supply.Second, 100)];
-        change.Floats["profitability"] =
-            Acquisition.Profitability(Acquisition.DesignValue(supply.Id), MaterialsValue(data, supply));
         data.Apply(change);
     }
 
-    /// <summary>What the game prices a recipe's materials at.</summary>
-    private static int MaterialsValue(ModDataContext data, Supply supply)
+    /// <summary>
+    /// Sets each item's margin so that the game asks its design value for it: a crafted item is priced from its ingredients and
+    /// <c>profitability</c>, not its <c>value</c>. Called in the late pass, so that other mods' changes to the recipes, the
+    /// materials and the price multipliers are counted.
+    /// </summary>
+    public static void Price(ModDataContext data)
     {
         PriceConstants prices = PriceConstants.FromDatabase(data.Data);
-        return new[] { supply.First, supply.Second }.Sum(i =>
-            data.Data.Find(i.Item) is { } material ? ItemValue.Of(data.Data, material, 0, true, prices) * i.Count : 0);
+        foreach (Supply supply in Acquisition.Supplies)
+        {
+            if (data.Data.Find(supply.Id) is not { } record)
+            {
+                data.Log($"no record {supply.Id}: it is not priced");
+                continue;
+            }
+
+            // The merged recipe, not the table's: the amounts are hundredths in the data.
+            float materials = record.GetReferences("ingredients").Sum(i => data.Data.Find(i.TargetStringId) is { } material
+                ? ItemValue.Of(data.Data, material, 0, true, prices) * (i.Values.Value0 / 100f)
+                : 0);
+            var change = new FcsRecord { StringId = supply.Id, RecordType = FcsRecordType.Item, Flags = 1 };
+            change.Floats["profitability"] = Acquisition.Profitability(Acquisition.DesignValue(supply.Id), materials);
+            data.Apply(change);
+        }
     }
 
     /// <summary>A crafting bench: the vanilla Robotics Bench's building fields with a mesh, recipes and skill of our own.</summary>

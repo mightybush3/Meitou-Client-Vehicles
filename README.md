@@ -1,6 +1,6 @@
 # Meitou-Vehicles
 
-Low-poly vehicles for Kenshi on Meitou, driven by the Vehicle Framework (VF) Workshop mod. The **open runabout** is a playable mod (`meitou-vehicles`, built and checked headlessly against Meitou 0.49.1 and VF 0.4.3; **not yet tried in game**). The other four vehicles are blockouts only. Nothing has textures of its own.
+Low-poly vehicles for Kenshi on Meitou, driven by the Vehicle Framework (VF) Workshop mod. The **open runabout** is a playable mod (`meitou-vehicles`, needs VF 0.5.1 or a later 0.5; built and checked headlessly against Meitou 0.50.0 and VF 0.5.1; **not yet tried in game**). The other four vehicles are blockouts only. Nothing has textures of its own.
 
 ## The runabout
 
@@ -17,6 +17,10 @@ A chassis (450 kg) with five slots:
 The crossbow shoots the game's heavy bolts from the vehicle's ammo store. `vehicle-spawn mv-runabout:raider` comes with some.
 
 A rear module is bolted rigidly to the tail, with two wheels of its own. It takes 20% off the top speed and adds weight and drag.
+
+Whatever is fitted, the drive takes the runabout backwards at 3 m/s at most, as it did before VF 0.5.1. Left to VF 0.5.1's default, the tuned engine would back at 3.8 m/s when steered with the right button held (3.1 m/s with a rear module). The mod holds 3 m/s through VF's `BackShare` setting, which is new in VF 0.5.1: that is why it needs that version.
+
+Two things VF 0.5.1 changed about steering with the right button held apply either way, and no setting restores them. The speed follows how far away the point is, so a near point backs slower than before. At full power nothing brakes, so the runabout can roll faster than 3 m/s down a slope.
 
 The cargo box and the cargo module each give one storage grid. With both fitted there are two grids, and they are positions, not parts: taking off **either** one removes the second grid. Its items move into the first grid where they fit, and the rest drop on the ground beside the vehicle.
 
@@ -47,7 +51,8 @@ Not built yet: loot, fuel, and a towed trailer.
 Copy `Local.props.example` to `Local.props` (gitignored) and set `MeitouGameDir` in it first.
 
 ```sh
-tools/build-vf.sh                                    # VF v0.4.3 into upstream-build/, for compile and test references
+git -C ../Meitou-Harness/upstream/VehicleFramework fetch --tags origin   # once: the clone needs the v0.5.1 tag
+tools/build-vf.sh                                    # VF v0.5.1 into upstream-build/, for compile and test references
 dotnet build MeitouVehicles.csproj -c Release        # out/MeitouVehicles/
 dotnet test tests/MeitouVehicles.Tests.csproj -c Release
 tools/fixture/run.sh <empty work folder> <save folder>...   # headless; the saves are copied (FIXTURE_TICKS, default 7000)

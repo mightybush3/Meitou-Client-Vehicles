@@ -1,3 +1,4 @@
+using System.Collections.Frozen;
 using System.Numerics;
 using Meitou.Simulation;
 using Meitou.Simulation.Carriers;
@@ -19,11 +20,19 @@ public sealed record PackUpCommand(IReadOnlyList<CharacterId> Who, VehicleId Veh
 
 /// <summary>
 /// The one place the system and the menu meet: which player characters carry a chassis kit, and which vehicles are runabouts.
+/// The framework also tells it when a vehicle comes or goes, so that the system looks the vehicles over only then.
 /// </summary>
-internal sealed class KitView
+internal sealed class KitView : IVehicleListener
 {
-    public volatile IReadOnlySet<CharacterId> Holders = new HashSet<CharacterId>();
-    public volatile IReadOnlySet<VehicleId> Runabouts = new HashSet<VehicleId>();
+    public volatile FrozenSet<CharacterId> Holders = FrozenSet<CharacterId>.Empty;
+    public volatile FrozenSet<VehicleId> Runabouts = FrozenSet<VehicleId>.Empty;
+
+    /// <summary>Raised by one for every vehicle spawned or removed, in any world. Only says when to look again.</summary>
+    public int Changes { get; private set; }
+
+    void IVehicleListener.Spawned(World world, VehicleSystem vehicles, VehicleId vehicle) => Changes++;
+
+    void IVehicleListener.Removed(World world, VehicleSystem vehicles, VehicleId vehicle) => Changes++;
 }
 
 /// <summary>
@@ -46,6 +55,15 @@ internal sealed class KitSystem(KitView shared, Action<string> logError) : ITick
     /// <summary>The vehicle numbers found so far, and the highest one looked at (see <see cref="Standing"/>).</summary>
     private readonly List<VehicleId> _found = [];
     private int _looked;
+
+    /// <summary>Scratch for <see cref="Publish"/>, so that an unchanged tick publishes nothing new.</summary>
+    private readonly HashSet<CharacterId> _holders = [];
+
+    /// <summary>
+    /// <see cref="KitView.Changes"/> and the vehicle count when the runabouts were last looked for. The count covers vehicles read
+    /// from a save, which the framework does not announce.
+    /// </summary>
+    private (int Changes, int Count) _scanned = (-1, -1);
 
     public void Inputs(World world, IReadOnlyList<SimCommand> commands) => Guarded(() =>
     {
@@ -107,7 +125,7 @@ internal sealed class KitSystem(KitView shared, Action<string> logError) : ITick
         }
     }
 
-    // The framework's own "on its feet" rule (VF 0.4.3 VehicleHorns.OnItsFeet, VehicleHorns.cs:169-171): not seated, aboard another
+    // The framework's own "on its feet" rule (VF 0.5.1 VehicleHorns.OnItsFeet, VehicleHorns.cs:169-171): not seated, aboard another
     // mod's carrier, in a bed or cage, or carried; and no mod hold except the framework's horn pause, which holds a walker for a moment.
     private static readonly CarrierId HornPause = CarrierId.Of(VehicleFrameworkMod.Id + ".pause", 0);
 
@@ -195,7 +213,8 @@ internal sealed class KitSystem(KitView shared, Action<string> logError) : ITick
     /// </summary>
     private Vector3? Spot(World world, VehicleSystem vehicles, Vector3 from, float yaw)
     {
-        List<(Vector2 At, float Radius)> others = Standing(world, vehicles);
+        List<(Vector2 At, float Radius)> others =
+            [.. Standing(world, vehicles).Select(v => (new Vector2(v.Position.X, v.Position.Z), v.Definition.Radius))];
         Quaternion turn = Quaternion.CreateFromAxisAngle(Vector3.UnitY, yaw);
 
         for (int ring = 1; ring <= 3; ring++)
@@ -212,21 +231,20 @@ internal sealed class KitSystem(KitView shared, Action<string> logError) : ITick
     }
 
     /// <summary>
-    /// Where every vehicle stands. The framework lists none publicly, but counts them and numbers them upwards without reusing a
+    /// Every vehicle there is. The framework lists none publicly, but counts them and numbers them upwards without reusing a
     /// number. So the numbers found are kept, and the search goes on from the last one looked at until all the framework counts
     /// are there.
     /// </summary>
-    private List<(Vector2 At, float Radius)> Standing(World world, VehicleSystem vehicles)
+    private List<VehicleSnapshot> Standing(World world, VehicleSystem vehicles)
     {
         // Only so that a miscount could never hang the game.
         const int MostAtOnce = 1_000_000;
-        var found = new List<(Vector2, float)>();
-        void Add(VehicleSnapshot view) => found.Add((new Vector2(view.Position.X, view.Position.Z), view.Definition.Radius));
+        var found = new List<VehicleSnapshot>();
 
         _found.RemoveAll(id =>
         {
             if (vehicles.View(world, id) is not { } view) return true;
-            Add(view);
+            found.Add(view);
             return false;
         });
 
@@ -235,7 +253,7 @@ internal sealed class KitSystem(KitView shared, Action<string> logError) : ITick
             var id = new VehicleId(++_looked);
             if (vehicles.View(world, id) is not { } view) continue;
             _found.Add(id);
-            Add(view);
+            found.Add(view);
         }
 
         return found;
@@ -244,18 +262,23 @@ internal sealed class KitSystem(KitView shared, Action<string> logError) : ITick
     private void Publish(World world)
     {
         CharacterTable table = world.Characters;
-        var holders = new HashSet<CharacterId>();
+        _holders.Clear();
         for (int slot = 0; slot < table.HighWater; slot++)
         {
             if (table.Cold(slot) is not { IsPlayer: true, Inventory: { } inventory }) continue;
-            if (inventory.Searched(carriedBags: true).Any(i => i.Record == Acquisition.Kit.Id)) holders.Add(table.IdOf(slot));
+            if (inventory.Searched(carriedBags: true).Any(i => i.Record == Acquisition.Kit.Id)) _holders.Add(table.IdOf(slot));
         }
 
-        if (!shared.Holders.SetEquals(holders)) shared.Holders = holders;
+        if (!shared.Holders.SetEquals(_holders)) shared.Holders = _holders.ToFrozenSet();
 
         if (world.SystemOf<VehicleSystem>() is not { } vehicles) return;
-        Standing(world, vehicles);
-        HashSet<VehicleId> runabouts = [.. _found.Where(id => vehicles.View(world, id)?.Definition.Id == Runabout.Id)];
+        // A vehicle's definition never changes, so the set only does when one comes or goes. Looking costs a search per vehicle
+        // and a snapshot each, too much for every tick.
+        (int Changes, int Count) now = (shared.Changes, vehicles.Count);
+        if (now == _scanned) return;
+        FrozenSet<VehicleId> runabouts =
+            Standing(world, vehicles).Where(v => v.Definition.Id == Runabout.Id).Select(v => v.Id).ToFrozenSet();
         if (!shared.Runabouts.SetEquals(runabouts)) shared.Runabouts = runabouts;
+        _scanned = now;
     }
 }

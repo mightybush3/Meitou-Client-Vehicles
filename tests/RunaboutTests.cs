@@ -18,6 +18,24 @@ public class RunaboutTests
 
     private static ComponentDefinition Part(string id) => RunaboutParts.All.Single(p => p.Id == id);
 
+    /// <summary>
+    /// Every way the slots can be filled from <see cref="RunaboutParts.All"/>, an optional slot also left empty; with
+    /// <paramref name="driving"/>, a required one never is. As the parts are now: 2 engines x 2 tyres x 3 bays x 3 modules x 2 guns.
+    /// </summary>
+    private static List<VehicleDefinition> Fittings(bool driving)
+    {
+        List<Dictionary<string, ComponentDefinition>> fits = [[]];
+        foreach (SlotDefinition slot in Bare.Slots)
+        {
+            List<ComponentDefinition?> choices = [.. RunaboutParts.All.Where(slot.Takes)];
+            if (!driving || !slot.Required) choices.Add(null);
+            fits = [.. fits.SelectMany(fit => choices.Select(part =>
+                part is null ? fit : new Dictionary<string, ComponentDefinition>(fit) { [slot.Id] = part }))];
+        }
+
+        return [.. fits.Select(Bare.WithInstalled)];
+    }
+
     [Fact]
     public void TheFrameworkAcceptsTheDefinition() => Assert.Null(Bare.Problem());
 
@@ -106,7 +124,7 @@ public class RunaboutTests
     }
 
     /// <summary>
-    /// The framework's two walking rules (0.4.3). A boarding order (VehicleOrders) sends a walker to (Side * (width / 2 + 5),
+    /// The framework's two walking rules (0.5.1). A boarding order (VehicleOrders) sends a walker to (Side * (width / 2 + 5),
     /// 0, seat z); a seat given as a job (VehicleSeatJobs) does the same but takes a middle seat's Side 0 as -1. Either way the
     /// walker sits only inside Radius + 12 of the middle, and walks were measured to end up to about 10 units short.
     /// The trailer's row passes the first with 1.2 units to spare and, at that shortfall, fails the second; no Side passes
@@ -146,6 +164,43 @@ public class RunaboutTests
         Assert.True(scrap.Gearing!.PullSpeed > RunaboutParts.TunedEngine.Gearing!.PullSpeed);
         // Neither engine needs fuel: the chassis has no tank to feed a burning one.
         Assert.False(scrap.Fuelled);
+    }
+
+    /// <summary>
+    /// What the drive gives backwards at most, by the framework's own figure (TopSpeeds.Astern, VF 0.5.1: the drive's limit in
+    /// VehicleDynamics and full power under direct control in VehicleDriver). Left to the framework's default it is a quarter of
+    /// the top speed: 38.2 units a second with the tuned engine and no rear module, 30.6 with one.
+    /// </summary>
+    [Fact]
+    public void EveryFittingThatDrivesBacksAtThreeMetresASecond()
+    {
+        List<VehicleDefinition> fittings = Fittings(driving: true);
+        Assert.Equal(72, fittings.Count);
+        Assert.All(fittings, d =>
+        {
+            string fit = string.Join(" + ", d.Installed.Values.Select(p => p.Id));
+            Assert.True(d.Operable, fit);
+            Assert.Null(d.Problem());
+            Assert.True(d.TopSpeed > Runabout.ReverseSpeed, $"{fit}: top {d.TopSpeed}");
+            Assert.True(MathF.Abs(TopSpeeds.Astern(d) - Runabout.ReverseSpeed) < 0.001f, $"{fit}: backs at {TopSpeeds.Astern(d)}");
+        });
+        // Both of the tuned engine's top speeds are among them: on its own gearing, and under a rear module's.
+        Assert.Contains(fittings, d => d.TopSpeed > 150);
+        Assert.Contains(fittings, d => d.TopSpeed is > 120 and < 125);
+    }
+
+    /// <summary>The framework checks the share only on the chassis as the mod gives it, which has none: so here, as fitted.</summary>
+    [Fact]
+    public void TheReverseIsAShareTheFrameworkTakesAndOnlyARunaboutThatDrivesHasOne()
+    {
+        Assert.Null(Bare.BackShare);
+        List<VehicleDefinition> fittings = Fittings(driving: false);
+        Assert.Equal(162, fittings.Count);
+        Assert.All(fittings, d =>
+        {
+            if (d.BackShare is { } share) Assert.True(share is > 0 and <= 1 && d.Operable, $"{share}");
+            else Assert.False(d.Operable);
+        });
     }
 
     [Theory]

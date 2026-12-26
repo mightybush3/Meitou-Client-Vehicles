@@ -27,6 +27,9 @@ public static class Runabout
     /// <summary>Half the distance between the wheels' middles, by tyre: the wide ones stand further out.</summary>
     private const float RoadTrack = 6.9f, SandTrack = 7.5f;
 
+    /// <summary>The fastest the drive takes it backwards, whatever is fitted (units per second: 3 m/s).</summary>
+    public const float ReverseSpeed = 30;
+
     public static VehicleDefinition Definition() => new(Id)
     {
         Name = "Open runabout",
@@ -65,7 +68,8 @@ public static class Runabout
             Front("Passenger", 3.3f),
         ],
         Weapons = [WeaponStationDefinition.Mount(GunStation, GunSlot, new Vector3(0, 11.6f, -5), 0, WeaponOperator.Seat(1))],
-        // The order matters: the module adds its wheels before the tyres slot dresses every wheel.
+        // The order matters: the module adds its wheels before the tyres slot dresses every wheel. The tyres slot's Fit is also the
+        // last hook the framework runs here (the gun slot has none, the crossbow no Apply), so it sets the reverse (Backing).
         Slots =
         [
             new SlotDefinition(EngineSlot)
@@ -93,7 +97,7 @@ public static class Runabout
                 // Shown as the wheels instead.
                 Draws = false,
                 Empty = SlotDefinition.NoWheels,
-                Fit = Shod,
+                Fit = (d, tyres) => Backing(Shod(d, tyres)),
             },
             new SlotDefinition(GunSlot)
             {
@@ -192,5 +196,18 @@ public static class Runabout
                 }),
             ],
         };
+    }
+
+    /// <summary>
+    /// The runabout as fitted, held to <see cref="ReverseSpeed"/> backwards. Up to framework 0.5.0 no driver backed a wheeled vehicle
+    /// faster, the player's direct control included. From 0.5.1 the drive's own limit backwards is a share of the top speed
+    /// (<see cref="VehicleDefinition.BackShare"/>; unset, a quarter of it and no less than 3 m/s), which the player reaches under
+    /// direct control: 3.8 m/s with the tuned engine. The share is of the top speed as fitted, so it is worked out here, after
+    /// everything that sets that speed: the engine's gearing, a rear module's lower redline and drag, the weights, the tyres' ground.
+    /// </summary>
+    private static VehicleDefinition Backing(VehicleDefinition d)
+    {
+        float top = TopSpeeds.Of(d);
+        return top > ReverseSpeed ? d with { BackShare = ReverseSpeed / top } : d;
     }
 }

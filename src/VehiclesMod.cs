@@ -17,6 +17,8 @@ public sealed class VehiclesMod : IMod, IModDataPhase
         AcquisitionData.Add(context);
     }
 
+    public void EditLateData(ModDataContext context) => AcquisitionData.Price(context);
+
     public void Initialize(ModContext context)
     {
         // Registration failures are left to throw, so the engine reports this mod as failed with the framework's reason.
@@ -29,6 +31,7 @@ public sealed class VehiclesMod : IMod, IModDataPhase
         context.AddItemPickerCategory(Acquisition.Kit.Id, "Meitou Vehicles", "");
 
         var kits = new KitView();
+        framework.AddListener(kits);
         context.AddSystem("mv-kits", _ => new KitSystem(kits, context.LogError), SystemAnchor.End);
         context.AddUi(new KitMenu(kits, context.Tr));
         context.Log($"meitou-vehicles initialized: {Runabout.Id}, {RunaboutParts.All.Count} components");
