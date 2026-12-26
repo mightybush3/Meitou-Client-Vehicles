@@ -13,8 +13,8 @@ namespace VehiclesFixture;
 
 /// <summary>
 /// The scripted scenario, one step per tick on the serial inputs phase: records, one vehicle per template, a timed drive of
-/// each, boarding every seat, fitting parts by the player's own commands, boarding and leaving by the player's own orders, and
-/// the crossbow with and without bolts.
+/// each, boarding every seat, fitting parts by the player's own commands, boarding and leaving by the player's own orders, seats
+/// given as jobs, and the crossbow with and without bolts.
 /// </summary>
 internal sealed class Script(Action<string> info, Action<string> error) : ITickSystem
 {
@@ -50,15 +50,17 @@ internal sealed class Script(Action<string> info, Action<string> error) : ITickS
 
     private void Run(World world, VehicleSystem vehicles, int step)
     {
-        const int Drives = 100, Each = DriveTicks + StillTicks, After = Drives + 4 * Each, Walks = After + 120, Gun = Walks + Passes * Pass;
+        const int Drives = 100, Each = DriveTicks + StillTicks, After = Drives + 4 * Each, Walks = After + 120, Jobs = Walks + Passes * Pass, Gun = Jobs + Passes * Pass;
         if (step == 3) Records(world);
         else if (step == 5) Spawn(world, vehicles);
+        else if (step == 40) Laden(world, vehicles);
         else if (step == 60) Standing(world, vehicles);
         else if (step >= Drives && step < After) DrivePhase(world, vehicles, (step - Drives) / Each, (step - Drives) % Each);
         else if (step == After) Board(world, vehicles);
         else if (step == After + 10) Alight(world, vehicles);
         else if (step >= After + 20 && step < Walks) Fitting(world, vehicles, step - (After + 20));
-        else if (step >= Walks && step < Gun) Ordered(world, vehicles, (step - Walks) / Pass, (step - Walks) % Pass);
+        else if (step >= Walks && step < Jobs) Ordered(world, vehicles, (step - Walks) / Pass, (step - Walks) % Pass);
+        else if (step >= Jobs && step < Gun) Jobbed(world, vehicles, (step - Jobs) / Pass, (step - Jobs) % Pass);
         else if (step >= Gun) Shooting(world, vehicles, step - Gun);
     }
 
@@ -97,6 +99,21 @@ internal sealed class Script(Action<string> info, Action<string> error) : ITickS
             Check($"spawned {Runabout.Id}:{Fits[i]}", !id.IsNone);
             _vehicles[Fits[i]] = id;
         }
+
+        // One more raider as the console's vehicle-spawn makes it, with its template's cargo.
+        world.Commands.Enqueue(new SpawnVehicle(Runabout.Id, at + new Vector3(80 * (Fits.Length + 1), 0, 0), 0)
+        {
+            Components = registered.Template("raider")!.ToDictionary(c => c.Key, c => c.Value.Id),
+            Cargo = registered.TemplateCargo("raider"),
+            Tick = world.Tick,
+        });
+    }
+
+    private void Laden(World world, VehicleSystem vehicles)
+    {
+        // The framework numbers upwards: the next one after those spawned above.
+        VehicleSnapshot? v = vehicles.View(world, new VehicleId(_vehicles.Values.Max(id => id.Value) + 1));
+        Check($"a raider spawned with its cargo has bolts in its store ({v?.AmmoRounds} rounds)", v is { AmmoRounds: > 0 });
     }
 
     private void Standing(World world, VehicleSystem vehicles)
@@ -231,16 +248,8 @@ internal sealed class Script(Action<string> info, Action<string> error) : ITickS
     {
         VehicleId id = _vehicles["raider"];
         VehicleSnapshot v = View(world, vehicles, id);
-        string side = pass switch { 0 => "behind", 1 => "ahead", _ => "the side" };
-        if (tick == 0)
-        {
-            for (int i = 0; i < Raiders; i++)
-            {
-                float along = (i - (Raiders - 1) / 2f) * 6;
-                Vector3 p = InWorld(v, pass switch { 0 => new(along, 0, -100), 1 => new(along, 0, 80), _ => new(90, 0, along - 20) });
-                Place(world, _crew[i], p with { Y = world.Walkability.GroundHeight(p.X, p.Z, v.Position.Y) });
-            }
-        }
+        string side = Side(pass);
+        if (tick == 0) Scatter(world, v, pass);
         else if (tick == 2)
         {
             for (int i = 0; i < Raiders; i++) Enqueue(world, new BoardOrder([_crew[i]], id) { SeatIndex = i, Tick = world.Tick });
@@ -266,6 +275,47 @@ internal sealed class Script(Action<string> info, Action<string> error) : ITickS
                 Check($"from {side}: LeaveVehicleOrder puts character {i} out by its seat's exit ({off:F1} off)",
                     Cold(world, _crew[i]).Riding is null && off < 6);
             }
+        }
+    }
+
+    private static string Side(int pass) => pass switch { 0 => "behind", 1 => "ahead", _ => "the side" };
+
+    private void Scatter(World world, VehicleSnapshot v, int pass)
+    {
+        for (int i = 0; i < Raiders; i++)
+        {
+            float along = (i - (Raiders - 1) / 2f) * 6;
+            Vector3 p = InWorld(v, pass switch { 0 => new(along, 0, -100), 1 => new(along, 0, 80), _ => new(90, 0, along - 20) });
+            Place(world, _crew[i], p with { Y = world.Walkability.GroundHeight(p.X, p.Z, v.Position.Y) });
+        }
+    }
+
+    /// <summary>
+    /// The same with each seat given as a job (Shift in the seat picker), for which the framework sends a walker to a middle
+    /// seat out to the starboard side.
+    /// </summary>
+    private void Jobbed(World world, VehicleSystem vehicles, int pass, int tick)
+    {
+        VehicleId id = _vehicles["raider"];
+        VehicleSnapshot v = View(world, vehicles, id);
+        if (tick == 0) Scatter(world, v, pass);
+        else if (tick == 2)
+        {
+            for (int i = 0; i < Raiders; i++) Enqueue(world, new SeatJobOrder([_crew[i]], id, i) { Tick = world.Tick });
+        }
+        else if (tick == WalkTicks)
+        {
+            for (int i = 0; i < Raiders; i++)
+            {
+                SeatDefinition place = v.Definition.Seats[i];
+                bool seated = Cold(world, _crew[i]).Riding is { } r && r.Vehicle == id && r.Seat == i;
+                string what = $"from {Side(pass)}: SeatJobOrder seats character {i} in seat {i} '{place.Name}'";
+                Check(what, seated);
+                // Or they would walk back to their seats in the next pass.
+                Cold(world, _crew[i]).Jobs.Clear();
+            }
+
+            Enqueue(world, new LeaveVehicleOrder([.. _crew.Take(Raiders)]) { Tick = world.Tick });
         }
     }
 

@@ -8,7 +8,7 @@ A chassis (450 kg) with five slots:
 
 | Slot | Id | Stock | Parts that fit |
 |---|---|---|---|
-| Engine (required) | `mv-engine` | scrap | `mv-engine-scrap` (10 kW, 35 km/h), `mv-engine-tuned` (22 kW, 55 km/h) |
+| Engine (required) | `mv-engine` | scrap | `mv-engine-scrap` (10 kW, 28 km/h, more drag, less pull, loud), `mv-engine-tuned` (22 kW, 55 km/h) |
 | Tyres (required) | `mv-tyres` | road | `mv-tyres-road`, `mv-tyres-sand` |
 | Rear bay | `mv-bay` | bench | `mv-bay-bench` (2 seats), `mv-bay-cargo` (10 x 10 storage) |
 | Rear module | `mv-module` | empty | `mv-module-cargo` (10 x 10 storage), `mv-module-passenger` (3 rear-facing seats) |
@@ -20,9 +20,27 @@ A rear module is bolted rigidly to the tail, with two wheels of its own. It take
 
 The cargo box and the cargo module each give one storage grid. With both fitted there are two grids, and they are positions, not parts: taking off **either** one removes the second grid. Its items move into the first grid where they fit, and the rest drop on the ground beside the vehicle.
 
+**Known limit, trailer seats as jobs:** a trailer seat chosen with **Shift** held in the seat picker may not be reached. VF sends such a walker out to the starboard side, which for this row is beyond its boarding reach if the walk ends about 10 units short. The headless walks all got there, so it is a risk on paper only so far. An ordinary boarding order is not affected.
+
 Templates: `bare`, `stock`, `raider` (tuned engine, sand tyres, bench, passenger module, crossbow) and `hauler` (cargo box and cargo module).
 
-Not built yet: shops, crafting, research, a workbench, fuel, and a towed trailer. Component ids are listed in `src/RunaboutParts.cs` (`RunaboutParts.All`) for those to use.
+### Getting it in play
+
+The **Runabout chassis kit** (`mv-kit-runabout`, 5 x 4, value 3500) is an item. A character who carries one has **Assemble runabout** on their menu, which makes a bare runabout beside them: no engine and no tyres. Fit parts through the vehicle window.
+
+| Research (Crafting) | Needs | Costs | Opens |
+|---|---|---|---|
+| Vehicle frames (L2) | Iron Plates | 4 Book | **Vehicle frame bench** (Engineering), kit, scrap engine, road tyres, bench seat, cargo box |
+| Off-road fittings (L3) | Vehicle frames | 6 Book, 1 Ancient Science Book | sand tyres, cargo module |
+| Tuned drivetrains (L4) | Off-road fittings, Robotics | 4 Ancient Science Book, 1 Engineering Research | **Vehicle engine bench** (Robotics), tuned engine, passenger module, crossbow mount |
+
+Tool and mechanical shops sell the first tier. Hi tech junk and three robot workshops sell the first two (the kit is not in Hi tech junk). The parts of the last two tiers also have blueprints in the Scraphouse's rare blueprints; a blueprint needs only the research tier below its part's own, and opens the bench too. No loot tables are added yet, but Hi tech junk also fills some ruins and camps, so a few parts can turn up there.
+
+Ids, recipes, prices and shop weights are in one table, `src/Acquisition.cs`. The game prices a crafted item from its materials, not its `value`, so each recipe gets a `profitability` that brings the price up to the value. It cannot bring one down: keep the materials cheaper than the value.
+
+**Pack up runabout**, on the vehicle's own menu with a character selected within 10 m, turns it back into the kit and its installed parts. What does not fit the character lies on the ground. It refuses while somebody is in it, while its storage or ammo store holds anything, and until it is repaired.
+
+Not built yet: loot, fuel, and a towed trailer.
 
 ### Build, check and install
 
@@ -32,7 +50,7 @@ Copy `Local.props.example` to `Local.props` (gitignored) and set `MeitouGameDir`
 tools/build-vf.sh                                    # VF v0.4.3 into upstream-build/, for compile and test references
 dotnet build MeitouVehicles.csproj -c Release        # out/MeitouVehicles/
 dotnet test tests/MeitouVehicles.Tests.csproj -c Release
-tools/fixture/run.sh <empty work folder> <save folder>...   # headless; the saves are copied
+tools/fixture/run.sh <empty work folder> <save folder>...   # headless; the saves are copied (FIXTURE_TICKS, default 7000)
 ```
 
 Nothing is installed by the build.
@@ -46,7 +64,7 @@ To try it:
 3. In the launcher, enable **VehicleFramework** and, below it, **MeitouVehicles**.
 4. In game, type `vehicle-spawn mv-runabout` in the console (also `:bare`, `:stock`, `:raider`, `:hauler`).
 
-To undo, remove the `MeitouVehicles` folder from `mods/`.
+To undo, remove the `MeitouVehicles` folder from `mods/`. A save made with the mod keeps working, but what the mod added is gone from it or inert: any `mv-*` blueprint left over can't be learned.
 
 ### In-game checklist
 
@@ -54,10 +72,19 @@ To undo, remove the `MeitouVehicles` folder from `mods/`.
 - [ ] Riders sit on the seats, in front and in the module, without sticking through the body.
 - [ ] With sand tyres, see how far the wider wheels stick out past the fenders and into the body.
 - [ ] With the passenger module, order seven characters to board from behind, from the side and from ahead, then order them out. VF seats a walker only near the vehicle's middle, which is why the module has one row of seats.
+- [ ] Shift-click each trailer seat in the seat picker, from behind, ahead and either side, and see whether the character gets there.
+- [ ] Roll the vehicle over with riders in the trailer: they are thrown from inside the module's solid box. See where they end up.
+- [ ] The middle trailer rider gets out to port, a step behind the others: check for clipping.
 - [ ] Drive up a slope and turn tightly with each rear module. The route planner knows only the chassis' 3.6 m box, so watch the tail near walls and gates.
 - [ ] Look at the crossbow's size and whether it clips the riders; have the passenger shoot.
 - [ ] The vehicle window's Parts tab: move a part in and out. `give "mv-engine-tuned"` puts one in your hand.
 - [ ] Save and load with each template.
+- [ ] The build menu shows both benches after their research, and the meshes sit and are worked properly.
+- [ ] The research tab shows the three researches; the kit and part icons look right.
+- [ ] **Assemble runabout** is on a kit carrier's menu.
+- [ ] **Pack up runabout** is on the runabout's right-click menu.
+- [ ] The scrap engine sounds rough and climbs well enough.
+- [ ] Buy a part blueprint in the Scraphouse and learn it.
 
 ## Licence
 

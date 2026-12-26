@@ -45,6 +45,10 @@ internal static class Program
         var current = check.GetField("s_current", Hidden)!;
 
         List<ModInfo> mods = [.. folders.Select(f => new ModInfo(Path.GetFileName(f), Path.Combine(f, Path.GetFileName(f) + ".mod"), ModSource.Local))];
+        // How many entries each shop list loads with before any mod's records, for the fixture to compare with.
+        Environment.SetEnvironmentVariable("MV_LISTS_BEFORE", string.Join(";",
+            new[] { "1502-gamedata.base", "49375-rebirth.mod", "56149-rebirth.mod" }
+                .Select(id => $"{id}={(db.Find(id) is { } r ? Meitou.Data.Gameplay.Economy.VendorList.From(db, r).Entries.Count : -1)}")));
         ModHost host = ModHost.Prepare(mods);
         host.EditData(db, mods.Select(m => m.Name).ToHashSet());
         host.Start(new ModHostOptions(mods, db, population, () => (Meitou.Simulation.World?)current.GetValue(null)));
@@ -52,6 +56,19 @@ internal static class Program
 
         Type optionsType = check.GetNestedType("Options", BindingFlags.NonPublic)!;
         object options = Activator.CreateInstance(optionsType, save, ticks, 4, folders)!;
-        return (int)Call("Compare", options, setup, host);
+        if (Environment.GetEnvironmentVariable("MV_SAVE_OUT") is not { Length: > 0 } output)
+            return (int)Call("Compare", options, setup, host);
+
+        // Play the save once and write it out as the game would, for a second run that loads it with other mods.
+        using var world = (Meitou.Simulation.World)Call("Open", options, setup, host, 1);
+        for (int i = 0; i < ticks; i++) world.RunTick();
+        var pending = Meitou.Simulation.Saving.SaveCapture.BeginState(
+            world, population, new Meitou.Simulation.Saving.SaveClock(1, 12, 0), null, null, null);
+        var game = pending.Finish();
+        host.CaptureSaveData(world, game.ModData);
+        game.UpdateDerived();
+        game.Write(Path.GetFullPath(output));
+        Console.WriteLine($"saved     {output}");
+        return 0;
     }
 }

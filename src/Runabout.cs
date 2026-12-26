@@ -21,6 +21,9 @@ public static class Runabout
     /// <summary>A hub at rest hangs (1 - Rest) * Travel under its mount.</summary>
     private const float MountY = HubY + 1.8f;
 
+    /// <summary>The side a middle seat gets out on: it has none of its own.</summary>
+    private const float Port = 1;
+
     /// <summary>Half the distance between the wheels' middles, by tyre: the wide ones stand further out.</summary>
     private const float RoadTrack = 6.9f, SandTrack = 7.5f;
 
@@ -145,7 +148,9 @@ public static class Runabout
         [
             .. part.Seats.Select(s => s with
             {
-                Exit = Beside(s.Position.X, mount.Z + s.Position.Z - (s.Position.X == 0 ? MiddleExitBack : 0)) - mount,
+                Exit = s.Position.X == 0
+                    ? Beside(Port, mount.Z + s.Position.Z - MiddleExitBack) - mount
+                    : Beside(s.Position.X, mount.Z + s.Position.Z) - mount,
             }),
         ],
     };

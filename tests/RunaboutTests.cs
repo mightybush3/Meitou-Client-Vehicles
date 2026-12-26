@@ -77,7 +77,7 @@ public class RunaboutTests
         Assert.True(d.Operable);
         Assert.Equal(4, d.Seats.Count);
         Assert.Equal(4, d.Wheels.Count);
-        Assert.InRange(KmH(d), 25, 40);
+        Assert.InRange(KmH(d), 25, 30);
         Assert.InRange(d.Mass, 550, 700);
         Assert.Equal(10000, d.Power.Watts);
         Assert.Null(d.Inventory);
@@ -106,18 +106,26 @@ public class RunaboutTests
     }
 
     /// <summary>
-    /// The framework's boarding rule (0.4.3, VehicleOrders): a walker is sent to (Side * (width / 2 + 5), 0, seat z) and sits
-    /// only within Radius + 12 of the middle. Its walk order can end about 10 units short of the point, so that must fit too.
+    /// The framework's two walking rules (0.4.3). A boarding order (VehicleOrders) sends a walker to (Side * (width / 2 + 5),
+    /// 0, seat z); a seat given as a job (VehicleSeatJobs) does the same but takes a middle seat's Side 0 as -1. Either way the
+    /// walker sits only inside Radius + 12 of the middle, and walks were measured to end up to about 10 units short.
+    /// The trailer's row passes the first with 1.2 units to spare and, at that shortfall, fails the second; no Side passes
+    /// both (see the README). The fixture's walks as jobs did get there.
     /// </summary>
     [Theory]
     [MemberData(nameof(Templates))]
     public void EverySeatCanBeWalkedToFromAnySide(string template)
     {
         VehicleDefinition d = Fitted(template);
+        const float Short = 10;
+        float reach = d.Radius + 12;
+        float Walk(int side, SeatDefinition s) => new Vector2(side * (d.Size.X / 2 + 5), s.Position.Z).Length() + Short;
+
         Assert.All(d.Seats, s =>
         {
-            float walk = new Vector2(s.Side * (d.Size.X / 2 + 5), s.Position.Z).Length();
-            Assert.True(walk + 10 <= d.Radius + 12, $"{s.Name}: {walk + 10} against {d.Radius + 12}");
+            Assert.True(Walk(s.Side, s) < reach, $"{s.Name}, boarding: {Walk(s.Side, s)} against {reach}");
+            float job = Walk(s.Side == 0 ? -1 : s.Side, s);
+            Assert.True(s.Side == 0 ? job >= reach : job < reach, $"{s.Name}, as a job: {job} against {reach}");
         });
     }
 
@@ -128,6 +136,22 @@ public class RunaboutTests
         Assert.True(tuned.Power.Watts > 2 * Bare.Stocked.Power.Watts);
         Assert.InRange(KmH(tuned), 45, 60);
     }
+
+    [Fact]
+    public void TheScrapEngineDragsAndPullsPoorly()
+    {
+        ComponentDefinition clean = RunaboutParts.ScrapEngine with { Apply = null };
+        VehicleDefinition scrap = Bare.Stocked, without = scrap.With(Runabout.EngineSlot, clean);
+        Assert.True(scrap.Resistance > without.Resistance * 1.2f);
+        Assert.True(scrap.Gearing!.PullSpeed > RunaboutParts.TunedEngine.Gearing!.PullSpeed);
+        // Neither engine needs fuel: the chassis has no tank to feed a burning one.
+        Assert.False(scrap.Fuelled);
+    }
+
+    [Theory]
+    [MemberData(nameof(Modules))]
+    public void TheScrapEngineStillMovesEveryLoad(string id) =>
+        Assert.True(KmH(Bare.Stocked.With(Runabout.ModuleSlot, Part(id))) > 15);
 
     [Fact]
     public void SandTyresAreWiderWheelsThatRollEasierOnSand()

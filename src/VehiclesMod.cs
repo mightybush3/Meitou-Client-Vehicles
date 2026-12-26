@@ -1,13 +1,21 @@
 using Meitou.Modding;
+using Meitou.Simulation;
 using VehicleFramework;
 using VehicleFramework.Vehicles;
 
 namespace MeitouVehicles;
 
-/// <summary>Entry point: registers the vehicles and their components with the Vehicle Framework.</summary>
+/// <summary>
+/// Entry point: makes the records, registers the vehicles and their components with the Vehicle Framework, and adds the kit's
+/// assembly.
+/// </summary>
 public sealed class VehiclesMod : IMod, IModDataPhase
 {
-    public void EditData(ModDataContext context) => VehicleComponents.AddRecords(context, RunaboutParts.All);
+    public void EditData(ModDataContext context)
+    {
+        VehicleComponents.AddRecords(context, RunaboutParts.All);
+        AcquisitionData.Add(context);
+    }
 
     public void Initialize(ModContext context)
     {
@@ -18,6 +26,11 @@ public sealed class VehiclesMod : IMod, IModDataPhase
         foreach (ComponentDefinition part in RunaboutParts.All) framework.AddComponent(part with { Translate = context.Tr });
         framework.AddVehicle(Runabout.Definition() with { Translate = context.Tr });
         VehicleComponents.AddPickerCategories(context, RunaboutParts.All);
+        context.AddItemPickerCategory(Acquisition.Kit.Id, "Meitou Vehicles", "");
+
+        var kits = new KitView();
+        context.AddSystem("mv-kits", _ => new KitSystem(kits, context.LogError), SystemAnchor.End);
+        context.AddUi(new KitMenu(kits, context.Tr));
         context.Log($"meitou-vehicles initialized: {Runabout.Id}, {RunaboutParts.All.Count} components");
     }
 }

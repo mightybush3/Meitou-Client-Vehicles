@@ -27,11 +27,15 @@ public static class RunaboutParts
 
     public static readonly ComponentDefinition ScrapEngine = new("mv-engine-scrap")
     {
-        Name = "Scrap engine", Description = "A coughing twin cobbled together from scrap. Good for 35 km/h.",
+        Name = "Scrap engine",
+        Description = "A coughing two-stroke cobbled together from scrap. Loud, weak off the line, and good for 28 km/h at best.",
         Kind = EngineKindId, Width = 4, Height = 4, Weight = 80, Value = 2500, Mesh = "mv_runabout_engine_scrap.mesh",
         Watts = 10000,
-        Gearing = new Gearing { TopSpeed = 35 * KmH, PullSpeed = 20 },
-        Sound = new EngineSoundDefinition(900, 4500) { Kind = EngineKind.ParallelTwin },
+        // A low redline, and a drive that stops pulling harder at a higher speed: less pull from rest and on a slope.
+        Gearing = new Gearing { TopSpeed = 28 * KmH, PullSpeed = 28 },
+        Sound = new EngineSoundDefinition(1400, 6000) { Kind = EngineKind.TwoStrokeTwin, VolumeDb = 4, Reach = 1400 },
+        // A badly fitted drive drags.
+        Apply = d => d with { Resistance = d.Resistance * 1.3f },
         PickerCategory = Category,
     };
 
@@ -99,7 +103,9 @@ public static class RunaboutParts
         Kind = ModuleKindId, Width = 6, Height = 6, Weight = 140, Value = 2200, Mesh = "mv_runabout_module_passenger.mesh",
         // One row, as near the chassis as it goes: the framework seats a walker only within Radius + 12 of the vehicle's middle,
         // which a part cannot widen, and drops the order of one still short of that. A second row further back was never boarded
-        // from behind. Side 0 sends the walker to the middle line, not out beside the body, which is the nearer point.
+        // from behind. Side 0 sends the walker to the middle line, not out beside the body, which is the nearer point: with
+        // walks measured to end up to about 10 units short, this row is inside the reach by only 1.2. A seat given as a job
+        // takes Side 0 as -1 and goes out to starboard, past that reach if it ends that short (see the README).
         Seats = [.. new[] { ("Trailer right", -4f), ("Trailer middle", 0f), ("Trailer left", 4f) }
             .Select(s => Passenger(s.Item1, new Vector3(s.Item2, 0, TrailerSeatZ)) with { Side = 0, Yaw = MathF.PI })],
         PickerCategory = Category,
