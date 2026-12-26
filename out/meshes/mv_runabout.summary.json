@@ -1,0 +1,254 @@
+{
+  "vehicle": "mv_runabout",
+  "units": "10 cm; VF space x left, y up, z forward",
+  "material": "StaticObject",
+  "preview": "previews/mv_runabout.png",
+  "layout": {
+    "size": [
+      16,
+      6,
+      36
+    ],
+    "ground_y": -6.6,
+    "wheel_radius": 3.4,
+    "wheel_width": 2.4,
+    "wheels": [
+      {
+        "hub": [
+          6.9,
+          -3.2,
+          11.5
+        ],
+        "mirrored": false,
+        "steers": true,
+        "driven": false
+      },
+      {
+        "hub": [
+          -6.9,
+          -3.2,
+          11.5
+        ],
+        "mirrored": true,
+        "steers": true,
+        "driven": false
+      },
+      {
+        "hub": [
+          6.9,
+          -3.2,
+          -11.0
+        ],
+        "mirrored": false,
+        "steers": false,
+        "driven": true
+      },
+      {
+        "hub": [
+          -6.9,
+          -3.2,
+          -11.0
+        ],
+        "mirrored": true,
+        "steers": false,
+        "driven": true
+      }
+    ],
+    "wheel_mount_note": "mount = hub + 1.8 in y with the default Travel/Rest",
+    "seats": [
+      {
+        "name": "Driver",
+        "feet": [
+          -3.3,
+          -2.0,
+          -2.0
+        ],
+        "driver": true,
+        "side": -1,
+        "secured": false
+      },
+      {
+        "name": "Passenger",
+        "feet": [
+          3.3,
+          -2.0,
+          -2.0
+        ],
+        "side": 1,
+        "secured": false
+      },
+      {
+        "name": "Rear right",
+        "feet": [
+          -3.3,
+          -2.0,
+          -11.0
+        ],
+        "side": -1,
+        "secured": false
+      },
+      {
+        "name": "Rear left",
+        "feet": [
+          3.3,
+          -2.0,
+          -11.0
+        ],
+        "side": 1,
+        "secured": false
+      }
+    ],
+    "steer": {
+      "pivot": [
+        -3.3,
+        6.0,
+        3.6
+      ],
+      "axis": [
+        0,
+        0.8,
+        -0.6
+      ]
+    },
+    "suggested_boxes": [],
+    "medium": "ground"
+  },
+  "meshes": [
+    {
+      "file": "meshes/mv_runabout_body.mesh",
+      "origin_in_vehicle": [
+        0,
+        0,
+        0
+      ],
+      "copies_drawn": 1,
+      "tris": 784,
+      "materials": [
+        "StaticObject"
+      ],
+      "kb_summary": [
+        {
+          "name": "mv_runabout_body",
+          "tris": 784,
+          "materials": [
+            "StaticObject"
+          ],
+          "size_m": [
+            16.8,
+            39.85,
+            14.723
+          ]
+        }
+      ],
+      "bounds_game_units": [
+        [
+          -8.4,
+          -3.79,
+          -20.0
+        ],
+        [
+          8.4,
+          10.93,
+          19.85
+        ]
+      ],
+      "size_m": [
+        1.68,
+        1.47,
+        3.99
+      ],
+      "note": "VehiclePart, Offset 0"
+    },
+    {
+      "file": "meshes/mv_runabout_wheel.mesh",
+      "origin_in_vehicle": [
+        0,
+        0,
+        0
+      ],
+      "copies_drawn": 4,
+      "tris": 220,
+      "materials": [
+        "StaticObject"
+      ],
+      "kb_summary": [
+        {
+          "name": "mv_runabout_wheel",
+          "tris": 220,
+          "materials": [
+            "StaticObject"
+          ],
+          "size_m": [
+            2.4,
+            6.629,
+            6.8
+          ]
+        }
+      ],
+      "bounds_game_units": [
+        [
+          -1.2,
+          -3.4,
+          -3.31
+        ],
+        [
+          1.2,
+          3.4,
+          3.31
+        ]
+      ],
+      "size_m": [
+        0.24,
+        0.68,
+        0.66
+      ],
+      "note": "WheelDefinition.Mesh; MeshSize = (3.4, 2.4); Mirrored on the -x wheels"
+    },
+    {
+      "file": "meshes/mv_runabout_steer.mesh",
+      "origin_in_vehicle": [
+        0,
+        0,
+        0
+      ],
+      "copies_drawn": 1,
+      "tris": 108,
+      "materials": [
+        "StaticObject"
+      ],
+      "kb_summary": [
+        {
+          "name": "mv_runabout_steer",
+          "tris": 108,
+          "materials": [
+            "StaticObject"
+          ],
+          "size_m": [
+            4.1,
+            3.855,
+            4.807
+          ]
+        }
+      ],
+      "bounds_game_units": [
+        [
+          -5.35,
+          2.47,
+          1.96
+        ],
+        [
+          -1.25,
+          7.28,
+          5.82
+        ]
+      ],
+      "size_m": [
+        0.41,
+        0.48,
+        0.39
+      ],
+      "note": "VehiclePart with PartMotion(Steer), Pivot (-3.3, 6.0, 3.6), Axis (0, 0.8, -0.6), modelled in place"
+    }
+  ],
+  "tris_drawn_total": 1772
+}

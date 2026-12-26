@@ -1,0 +1,374 @@
+{
+  "vehicle": "mv_runabout_parts",
+  "units": "10 cm; VF space x left, y up, z forward",
+  "material": "StaticObject",
+  "preview": "previews/mv_runabout_parts.png",
+  "layout": {
+    "ground_y": -4.6,
+    "seats": [],
+    "medium": "ground"
+  },
+  "meshes": [
+    {
+      "file": "meshes/mv_runabout_engine_scrap.mesh",
+      "origin_in_vehicle": [
+        0,
+        0,
+        0
+      ],
+      "copies_drawn": 1,
+      "tris": 128,
+      "materials": [
+        "StaticObject"
+      ],
+      "kb_summary": [
+        {
+          "name": "mv_runabout_engine_scrap",
+          "tris": 128,
+          "materials": [
+            "StaticObject"
+          ],
+          "size_m": [
+            5.791,
+            6.394,
+            3.75
+          ]
+        }
+      ],
+      "bounds_game_units": [
+        [
+          -2.3,
+          -1.4,
+          -3.79
+        ],
+        [
+          3.49,
+          2.35,
+          2.6
+        ]
+      ],
+      "size_m": [
+        0.58,
+        0.38,
+        0.64
+      ],
+      "note": "scrap engine; origin on the bonnet line"
+    },
+    {
+      "file": "meshes/mv_runabout_engine_tuned.mesh",
+      "origin_in_vehicle": [
+        0,
+        0,
+        0
+      ],
+      "copies_drawn": 1,
+      "tris": 196,
+      "materials": [
+        "StaticObject"
+      ],
+      "kb_summary": [
+        {
+          "name": "mv_runabout_engine_tuned",
+          "tris": 196,
+          "materials": [
+            "StaticObject"
+          ],
+          "size_m": [
+            8.488,
+            7.38,
+            5.0
+          ]
+        }
+      ],
+      "bounds_game_units": [
+        [
+          -4.24,
+          -1.4,
+          -4.18
+        ],
+        [
+          4.24,
+          3.6,
+          3.2
+        ]
+      ],
+      "size_m": [
+        0.85,
+        0.5,
+        0.74
+      ],
+      "note": "tuned engine; origin on the bonnet line"
+    },
+    {
+      "file": "meshes/mv_runabout_wheel_sand.mesh",
+      "origin_in_vehicle": [
+        0,
+        0,
+        0
+      ],
+      "copies_drawn": 1,
+      "tris": 340,
+      "materials": [
+        "StaticObject"
+      ],
+      "kb_summary": [
+        {
+          "name": "mv_runabout_wheel_sand",
+          "tris": 340,
+          "materials": [
+            "StaticObject"
+          ],
+          "size_m": [
+            3.6,
+            7.192,
+            7.4
+          ]
+        }
+      ],
+      "bounds_game_units": [
+        [
+          -1.8,
+          -3.7,
+          -3.6
+        ],
+        [
+          1.8,
+          3.7,
+          3.6
+        ]
+      ],
+      "size_m": [
+        0.36,
+        0.74,
+        0.72
+      ],
+      "note": "sand tyre; MeshSize = (3.4, 3.6), axle along x"
+    },
+    {
+      "file": "meshes/mv_runabout_bay_bench.mesh",
+      "origin_in_vehicle": [
+        0,
+        0,
+        0
+      ],
+      "copies_drawn": 1,
+      "tris": 60,
+      "materials": [
+        "StaticObject"
+      ],
+      "kb_summary": [
+        {
+          "name": "mv_runabout_bay_bench",
+          "tris": 60,
+          "materials": [
+            "StaticObject"
+          ],
+          "size_m": [
+            11.6,
+            6.8,
+            9.5
+          ]
+        }
+      ],
+      "bounds_game_units": [
+        [
+          -5.8,
+          0.0,
+          -2.8
+        ],
+        [
+          5.8,
+          9.5,
+          4.0
+        ]
+      ],
+      "size_m": [
+        1.16,
+        0.95,
+        0.68
+      ],
+      "note": "bench; origin at the bay floor's middle, seat feet at x -3.3 and 3.3"
+    },
+    {
+      "file": "meshes/mv_runabout_bay_cargo.mesh",
+      "origin_in_vehicle": [
+        0,
+        0,
+        0
+      ],
+      "copies_drawn": 1,
+      "tris": 140,
+      "materials": [
+        "StaticObject"
+      ],
+      "kb_summary": [
+        {
+          "name": "mv_runabout_bay_cargo",
+          "tris": 140,
+          "materials": [
+            "StaticObject"
+          ],
+          "size_m": [
+            11.2,
+            7.1,
+            6.0
+          ]
+        }
+      ],
+      "bounds_game_units": [
+        [
+          -5.6,
+          0.0,
+          -2.6
+        ],
+        [
+          5.6,
+          6.0,
+          4.5
+        ]
+      ],
+      "size_m": [
+        1.12,
+        0.6,
+        0.71
+      ],
+      "note": "cargo box; origin at the bay floor's middle"
+    },
+    {
+      "file": "meshes/mv_runabout_module_cargo.mesh",
+      "origin_in_vehicle": [
+        0,
+        0,
+        0
+      ],
+      "copies_drawn": 1,
+      "tris": 188,
+      "materials": [
+        "StaticObject"
+      ],
+      "kb_summary": [
+        {
+          "name": "mv_runabout_module_cargo",
+          "tris": 188,
+          "materials": [
+            "StaticObject"
+          ],
+          "size_m": [
+            16.8,
+            19.318,
+            7.39
+          ]
+        }
+      ],
+      "bounds_game_units": [
+        [
+          -8.4,
+          -1.59,
+          -8.0
+        ],
+        [
+          8.4,
+          5.8,
+          11.32
+        ]
+      ],
+      "size_m": [
+        1.68,
+        0.74,
+        1.93
+      ],
+      "note": "cargo trailer module; origin at its floor's middle"
+    },
+    {
+      "file": "meshes/mv_runabout_module_passenger.mesh",
+      "origin_in_vehicle": [
+        0,
+        0,
+        0
+      ],
+      "copies_drawn": 1,
+      "tris": 328,
+      "materials": [
+        "StaticObject"
+      ],
+      "kb_summary": [
+        {
+          "name": "mv_runabout_module_passenger",
+          "tris": 328,
+          "materials": [
+            "StaticObject"
+          ],
+          "size_m": [
+            16.8,
+            19.318,
+            10.59
+          ]
+        }
+      ],
+      "bounds_game_units": [
+        [
+          -8.4,
+          -1.59,
+          -8.0
+        ],
+        [
+          8.4,
+          9.0,
+          11.32
+        ]
+      ],
+      "size_m": [
+        1.68,
+        1.06,
+        1.93
+      ],
+      "note": "passenger trailer module; origin at its floor's middle"
+    },
+    {
+      "file": "meshes/mv_runabout_gunmount.mesh",
+      "origin_in_vehicle": [
+        0,
+        0,
+        0
+      ],
+      "copies_drawn": 1,
+      "tris": 76,
+      "materials": [
+        "StaticObject"
+      ],
+      "kb_summary": [
+        {
+          "name": "mv_runabout_gunmount",
+          "tris": 76,
+          "materials": [
+            "StaticObject"
+          ],
+          "size_m": [
+            3.6,
+            3.2,
+            1.825
+          ]
+        }
+      ],
+      "bounds_game_units": [
+        [
+          -1.8,
+          -0.7,
+          -1.6
+        ],
+        [
+          1.8,
+          1.12,
+          1.6
+        ]
+      ],
+      "size_m": [
+        0.36,
+        0.18,
+        0.32
+      ],
+      "note": "gun mount; origin on the roll bar's top tube"
+    }
+  ],
+  "tris_drawn_total": 1456
+}

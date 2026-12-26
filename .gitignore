@@ -1,0 +1,33 @@
+# Python / Blender leftovers
+__pycache__/
+*.pyc
+*.blend1
+*.mesh.xml
+
+# Scratch copies of vanilla or Workshop meshes (never commit or ship these)
+.scratch/
+scratch/
+
+# Logs
+*.log
+
+# Editors
+.vs/
+.vscode/
+*.user
+
+# out/meshes and out/previews are build outputs that ARE committed,
+# next to the scripts that make them (kenshi-blender rule).
+
+# Code build output, and the framework built from source (tools/build-vf.sh)
+bin/
+obj/
+upstream-build/
+out/MeitouVehicles/
+tests/out/
+tools/runner/out/
+tools/fixture/out/
+
+# Local files, never published
+testdata/
+Local.props

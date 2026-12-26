@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Machine-specific paths: copy Local.props.example to Local.props (gitignored) at the repo root. -->
+  <Import Project="$(MSBuildThisFileDirectory)Local.props" Condition="Exists('$(MSBuildThisFileDirectory)Local.props')" />
+  <PropertyGroup>
+    <VehicleFrameworkDir Condition="'$(VehicleFrameworkDir)' == ''">$(MSBuildThisFileDirectory)upstream-build/VehicleFramework</VehicleFrameworkDir>
+  </PropertyGroup>
+
+  <!-- Meitou Vehicles: drivable vehicles for Meitou Vehicle Framework 0.4.3. Run tools/build-vf.sh first.
+       The built mod folder is out/MeitouVehicles/; nothing is installed. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <AssemblyName>MeitouVehicles</AssemblyName>
+    <RootNamespace>MeitouVehicles</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <OutDir>$(MSBuildThisFileDirectory)out\MeitouVehicles\</OutDir>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <EnableDefaultItems>false</EnableDefaultItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Meitou.References" Version="0.49.1" />
+    <!-- AGPL-3.0, built from unmodified upstream source; referenced only, the game loads its own copy. -->
+    <Reference Include="VehicleFramework">
+      <HintPath>$(VehicleFrameworkDir)/VehicleFramework.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="src/**/*.cs" />
+    <None Include="meitou.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Header-only data file: the game lists and enables a local mod by it. The records are made in code. -->
+    <None Include="data/MeitouVehicles.mod" Link="MeitouVehicles.mod" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="LICENSE" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Only the vehicles that have definitions; the other blockouts in out/meshes stay out of the mod. -->
+    <None Include="out/meshes/mv_runabout_*.mesh" Link="meshes/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

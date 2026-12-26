@@ -1,0 +1,642 @@
+{
+  "vehicle": "mv_carrier",
+  "units": "10 cm; VF space x left, y up, z forward",
+  "material": "StaticObject",
+  "preview": "previews/mv_carrier.png",
+  "layout": {
+    "size": [
+      28,
+      7,
+      80
+    ],
+    "ground_y": -6.5,
+    "wheel_radius": 4.5,
+    "wheel_width": 3.4,
+    "wheels": [
+      {
+        "hub": [
+          12.0,
+          -2.0,
+          26.0
+        ],
+        "mirrored": false,
+        "steers": true,
+        "driven": true
+      },
+      {
+        "hub": [
+          -12.0,
+          -2.0,
+          26.0
+        ],
+        "mirrored": true,
+        "steers": true,
+        "driven": true
+      },
+      {
+        "hub": [
+          12.0,
+          -2.0,
+          4.0
+        ],
+        "mirrored": false,
+        "steers": false,
+        "driven": true
+      },
+      {
+        "hub": [
+          -12.0,
+          -2.0,
+          4.0
+        ],
+        "mirrored": true,
+        "steers": false,
+        "driven": true
+      },
+      {
+        "hub": [
+          12.0,
+          -2.0,
+          -22.0
+        ],
+        "mirrored": false,
+        "steers": false,
+        "driven": true
+      },
+      {
+        "hub": [
+          -12.0,
+          -2.0,
+          -22.0
+        ],
+        "mirrored": true,
+        "steers": false,
+        "driven": true
+      }
+    ],
+    "wheel_mount_note": "mount = hub + 1.8 in y with the default Travel/Rest",
+    "seats": [
+      {
+        "name": "Driver",
+        "feet": [
+          -5.5,
+          3.5,
+          16.0
+        ],
+        "driver": true,
+        "side": -1
+      },
+      {
+        "name": "Commander",
+        "feet": [
+          5.5,
+          3.5,
+          16.0
+        ],
+        "side": 1
+      },
+      {
+        "name": "Troop left 1",
+        "feet": [
+          9.2,
+          3.5,
+          -4.0
+        ],
+        "yaw": -1.5707963267948966,
+        "side": 1,
+        "exit": [
+          0.0,
+          3.5,
+          -48.0
+        ]
+      },
+      {
+        "name": "Troop left 2",
+        "feet": [
+          9.2,
+          3.5,
+          -14.0
+        ],
+        "yaw": -1.5707963267948966,
+        "side": 1,
+        "exit": [
+          0.0,
+          3.5,
+          -48.0
+        ]
+      },
+      {
+        "name": "Troop left 3",
+        "feet": [
+          9.2,
+          3.5,
+          -24.0
+        ],
+        "yaw": -1.5707963267948966,
+        "side": 1,
+        "exit": [
+          0.0,
+          3.5,
+          -48.0
+        ]
+      },
+      {
+        "name": "Troop right 1",
+        "feet": [
+          -9.2,
+          3.5,
+          -4.0
+        ],
+        "yaw": 1.5707963267948966,
+        "side": -1,
+        "exit": [
+          0.0,
+          3.5,
+          -48.0
+        ]
+      },
+      {
+        "name": "Troop right 2",
+        "feet": [
+          -9.2,
+          3.5,
+          -14.0
+        ],
+        "yaw": 1.5707963267948966,
+        "side": -1,
+        "exit": [
+          0.0,
+          3.5,
+          -48.0
+        ]
+      },
+      {
+        "name": "Troop right 3",
+        "feet": [
+          -9.2,
+          3.5,
+          -24.0
+        ],
+        "yaw": 1.5707963267948966,
+        "side": -1,
+        "exit": [
+          0.0,
+          3.5,
+          -48.0
+        ]
+      }
+    ],
+    "steer": {
+      "pivot": [
+        -5.5,
+        10.6,
+        21.4
+      ],
+      "axis": [
+        0,
+        0.6,
+        -0.8
+      ]
+    },
+    "turret_pivot": [
+      0.0,
+      24.5,
+      2.0
+    ],
+    "deck": {
+      "min_xz": [
+        -11.0,
+        -39.0
+      ],
+      "max_xz": [
+        11.0,
+        9.0
+      ],
+      "height": 3.5
+    },
+    "ramp": {
+      "hinge": [
+        0.0,
+        3.5,
+        -40.0
+      ],
+      "width": 16.0,
+      "length": 20.0,
+      "side": "Back",
+      "drop_to_ground": 10.0,
+      "slope_deg": 30.0
+    },
+    "suggested_boxes": [
+      {
+        "centre": [
+          11.8,
+          13.5,
+          -15.0
+        ],
+        "size": [
+          1.6,
+          21,
+          50
+        ],
+        "what": "left wall (thin, so the deck between stays open)"
+      },
+      {
+        "centre": [
+          -11.8,
+          13.5,
+          -15.0
+        ],
+        "size": [
+          1.6,
+          21,
+          50
+        ],
+        "what": "right wall"
+      },
+      {
+        "centre": [
+          0,
+          23.5,
+          -15.0
+        ],
+        "size": [
+          25.2,
+          2,
+          50
+        ],
+        "what": "roof slab"
+      },
+      {
+        "centre": [
+          0,
+          10.75,
+          20.0
+        ],
+        "size": [
+          25.2,
+          14.5,
+          20
+        ],
+        "what": "cab"
+      }
+    ],
+    "future_levels": {
+      "roof_level": {
+        "number": 1,
+        "height": 24.5,
+        "areas": [
+          [
+            [
+              -11.0,
+              -40.0
+            ],
+            [
+              11.0,
+              10.0
+            ]
+          ]
+        ]
+      },
+      "stairs": {
+        "lower": 0,
+        "bottom": [
+          6.0,
+          -30.0
+        ],
+        "upper": 1,
+        "top": [
+          6.0,
+          -9.0
+        ],
+        "width": 10,
+        "note": "45 deg, 8-unit landings at z -38..-30 and -9..-1; needs the +x bench out and the -x bench folded"
+      },
+      "roof_mesh_level_tag": "mv_carrier_roof.mesh and mv_carrier_turret.mesh -> VehiclePart.Level = 1"
+    },
+    "medium": "ground",
+    "cutaway_hide": [
+      "mv_carrier_roof.mesh",
+      "mv_carrier_hatch.mesh",
+      "mv_carrier_turret.mesh"
+    ]
+  },
+  "meshes": [
+    {
+      "file": "meshes/mv_carrier_body.mesh",
+      "origin_in_vehicle": [
+        0,
+        0,
+        0
+      ],
+      "copies_drawn": 1,
+      "tris": 736,
+      "materials": [
+        "StaticObject"
+      ],
+      "kb_summary": [
+        {
+          "name": "mv_carrier_body",
+          "tris": 736,
+          "materials": [
+            "StaticObject"
+          ],
+          "size_m": [
+            29.2,
+            87.0,
+            26.0
+          ]
+        }
+      ],
+      "bounds_game_units": [
+        [
+          -14.6,
+          -3.5,
+          -42.0
+        ],
+        [
+          14.6,
+          22.5,
+          45.0
+        ]
+      ],
+      "size_m": [
+        2.92,
+        2.6,
+        8.7
+      ],
+      "note": "VehiclePart, Offset 0 (hull, cab, walls, benches)"
+    },
+    {
+      "file": "meshes/mv_carrier_roof.mesh",
+      "origin_in_vehicle": [
+        0,
+        0,
+        0
+      ],
+      "copies_drawn": 1,
+      "tris": 132,
+      "materials": [
+        "StaticObject"
+      ],
+      "kb_summary": [
+        {
+          "name": "mv_carrier_roof",
+          "tris": 132,
+          "materials": [
+            "StaticObject"
+          ],
+          "size_m": [
+            25.2,
+            51.2,
+            6.8
+          ]
+        }
+      ],
+      "bounds_game_units": [
+        [
+          -12.6,
+          22.5,
+          -40.6
+        ],
+        [
+          12.6,
+          29.3,
+          10.6
+        ]
+      ],
+      "size_m": [
+        2.52,
+        0.68,
+        5.12
+      ],
+      "note": "VehiclePart, Offset 0; tag Level = 1 once the roof is a deck level (PR #2)"
+    },
+    {
+      "file": "meshes/mv_carrier_ramp.mesh",
+      "origin_in_vehicle": [
+        0.0,
+        3.5,
+        -40.0
+      ],
+      "copies_drawn": 1,
+      "tris": 108,
+      "materials": [
+        "StaticObject"
+      ],
+      "kb_summary": [
+        {
+          "name": "mv_carrier_ramp",
+          "tris": 108,
+          "materials": [
+            "StaticObject"
+          ],
+          "size_m": [
+            16.0,
+            20.0,
+            1.8
+          ]
+        }
+      ],
+      "bounds_game_units": [
+        [
+          -8.0,
+          -1.0,
+          -20.0
+        ],
+        [
+          8.0,
+          0.8,
+          -0.0
+        ]
+      ],
+      "size_m": [
+        1.6,
+        0.18,
+        2.0
+      ],
+      "note": "RampDefinition.Mesh: Hinge (0.0, 3.5, -40.0), Width 16.0, Length 20.0; origin on the hinge, flat along -z"
+    },
+    {
+      "file": "meshes/mv_carrier_hatch.mesh",
+      "origin_in_vehicle": [
+        6.0,
+        24.5,
+        -17.0
+      ],
+      "copies_drawn": 1,
+      "tris": 24,
+      "materials": [
+        "StaticObject"
+      ],
+      "kb_summary": [
+        {
+          "name": "mv_carrier_hatch",
+          "tris": 24,
+          "materials": [
+            "StaticObject"
+          ],
+          "size_m": [
+            9.6,
+            7.6,
+            1.4
+          ]
+        }
+      ],
+      "bounds_game_units": [
+        [
+          -4.8,
+          -0.2,
+          0.2
+        ],
+        [
+          4.8,
+          1.2,
+          7.8
+        ]
+      ],
+      "size_m": [
+        0.96,
+        0.14,
+        0.76
+      ],
+      "note": "VehiclePart, Offset (6.0, 24.5, -17.0); optional PartMotion(Ramp) about x to open with the ramp"
+    },
+    {
+      "file": "meshes/mv_carrier_turret.mesh",
+      "origin_in_vehicle": [
+        0.0,
+        24.5,
+        2.0
+      ],
+      "copies_drawn": 1,
+      "tris": 216,
+      "materials": [
+        "StaticObject"
+      ],
+      "kb_summary": [
+        {
+          "name": "mv_carrier_turret",
+          "tris": 216,
+          "materials": [
+            "StaticObject"
+          ],
+          "size_m": [
+            9.6,
+            13.809,
+            8.0
+          ]
+        }
+      ],
+      "bounds_game_units": [
+        [
+          -4.8,
+          0.0,
+          -4.8
+        ],
+        [
+          4.8,
+          8.0,
+          9.01
+        ]
+      ],
+      "size_m": [
+        0.96,
+        0.8,
+        1.38
+      ],
+      "note": "roof ring + shield, origin at the pivot (0.0, 24.5, 2.0): VehicleMount / carriage Turning part"
+    },
+    {
+      "file": "meshes/mv_carrier_steer.mesh",
+      "origin_in_vehicle": [
+        0,
+        0,
+        0
+      ],
+      "copies_drawn": 1,
+      "tris": 108,
+      "materials": [
+        "StaticObject"
+      ],
+      "kb_summary": [
+        {
+          "name": "mv_carrier_steer",
+          "tris": 108,
+          "materials": [
+            "StaticObject"
+          ],
+          "size_m": [
+            4.56,
+            4.195,
+            4.046
+          ]
+        }
+      ],
+      "bounds_game_units": [
+        [
+          -7.78,
+          8.38,
+          19.98
+        ],
+        [
+          -3.22,
+          12.42,
+          24.17
+        ]
+      ],
+      "size_m": [
+        0.46,
+        0.4,
+        0.42
+      ],
+      "note": "VehiclePart with PartMotion(Steer), Pivot (-5.5, 10.6, 21.4), Axis (0, 0.6, -0.8), modelled in place"
+    },
+    {
+      "file": "meshes/mv_carrier_wheel.mesh",
+      "origin_in_vehicle": [
+        0,
+        0,
+        0
+      ],
+      "copies_drawn": 6,
+      "tris": 248,
+      "materials": [
+        "StaticObject"
+      ],
+      "kb_summary": [
+        {
+          "name": "mv_carrier_wheel",
+          "tris": 248,
+          "materials": [
+            "StaticObject"
+          ],
+          "size_m": [
+            3.4,
+            9.0,
+            9.0
+          ]
+        }
+      ],
+      "bounds_game_units": [
+        [
+          -1.7,
+          -4.5,
+          -4.5
+        ],
+        [
+          1.7,
+          4.5,
+          4.5
+        ]
+      ],
+      "size_m": [
+        0.34,
+        0.9,
+        0.9
+      ],
+      "note": "WheelDefinition.Mesh; MeshSize = (4.5, 3.4); Mirrored on the -x wheels"
+    }
+  ],
+  "preview_cutaway": "previews/mv_carrier_cutaway.png",
+  "tris_drawn_total": 2812
+}

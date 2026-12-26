@@ -1,0 +1,220 @@
+{
+  "vehicle": "mv_skiff",
+  "units": "10 cm; VF space x left, y up, z forward",
+  "material": "StaticObject",
+  "preview": "previews/mv_skiff.png",
+  "layout": {
+    "size": [
+      16,
+      6,
+      50
+    ],
+    "ground_y": -1.5,
+    "ground_role": "water",
+    "medium": "water",
+    "hull": {
+      "draft": 1.5,
+      "waterline_y": -1.5,
+      "floor_y": 0.0,
+      "form_hint": {
+        "Deadrise": 0.15,
+        "Entrance": 0.3,
+        "BowRise": 0.5,
+        "Transom": 0.95
+      },
+      "screw_hub": [
+        0.0,
+        -4.4,
+        -28.2
+      ],
+      "screw_diameter": 3.2,
+      "buoyancy_check": "16 x 50 x 1.5 units = 1.2 m3 under water x 0.4-0.8 => Mass + DesignLoad about 480-960 kg"
+    },
+    "motor_pivot": [
+      0.0,
+      3.0,
+      -25.8
+    ],
+    "seats": [
+      {
+        "name": "Helm",
+        "feet": [
+          -3.4,
+          0.0,
+          -20.0
+        ],
+        "driver": true,
+        "side": -1,
+        "secured": false
+      },
+      {
+        "name": "Aft passenger",
+        "feet": [
+          3.4,
+          0.0,
+          -20.0
+        ],
+        "side": 1,
+        "secured": false
+      },
+      {
+        "name": "Mid right",
+        "feet": [
+          -3.4,
+          0.0,
+          -6.5
+        ],
+        "side": -1,
+        "secured": false
+      },
+      {
+        "name": "Mid left",
+        "feet": [
+          3.4,
+          0.0,
+          -6.5
+        ],
+        "side": 1,
+        "secured": false
+      }
+    ]
+  },
+  "meshes": [
+    {
+      "file": "meshes/mv_skiff_body.mesh",
+      "origin_in_vehicle": [
+        0,
+        0,
+        0
+      ],
+      "copies_drawn": 1,
+      "tris": 804,
+      "materials": [
+        "StaticObject"
+      ],
+      "kb_summary": [
+        {
+          "name": "mv_skiff_body",
+          "tris": 804,
+          "materials": [
+            "StaticObject"
+          ],
+          "size_m": [
+            18.0,
+            53.1,
+            19.6
+          ]
+        }
+      ],
+      "bounds_game_units": [
+        [
+          -9.0,
+          -3.2,
+          -25.6
+        ],
+        [
+          9.0,
+          16.4,
+          27.5
+        ]
+      ],
+      "size_m": [
+        1.8,
+        1.96,
+        5.31
+      ],
+      "note": "VehiclePart, Offset 0 (hull, benches, awning)"
+    },
+    {
+      "file": "meshes/mv_skiff_motor.mesh",
+      "origin_in_vehicle": [
+        0.0,
+        3.0,
+        -25.8
+      ],
+      "copies_drawn": 1,
+      "tris": 80,
+      "materials": [
+        "StaticObject"
+      ],
+      "kb_summary": [
+        {
+          "name": "mv_skiff_motor",
+          "tris": 80,
+          "materials": [
+            "StaticObject"
+          ],
+          "size_m": [
+            4.816,
+            8.151,
+            13.8
+          ]
+        }
+      ],
+      "bounds_game_units": [
+        [
+          -3.12,
+          -9.0,
+          -3.6
+        ],
+        [
+          1.7,
+          4.8,
+          4.55
+        ]
+      ],
+      "size_m": [
+        0.48,
+        1.38,
+        0.82
+      ],
+      "note": "VehiclePart, Offset (0.0, 3.0, -25.8), PartMotion(Rudder) about y (swings whole with the helm)"
+    },
+    {
+      "file": "meshes/mv_skiff_screw.mesh",
+      "origin_in_vehicle": [
+        0.0,
+        -4.4,
+        -28.2
+      ],
+      "copies_drawn": 1,
+      "tris": 44,
+      "materials": [
+        "StaticObject"
+      ],
+      "kb_summary": [
+        {
+          "name": "mv_skiff_screw",
+          "tris": 44,
+          "materials": [
+            "StaticObject"
+          ],
+          "size_m": [
+            2.834,
+            1.0,
+            3.022
+          ]
+        }
+      ],
+      "bounds_game_units": [
+        [
+          -1.23,
+          -1.64,
+          -0.5
+        ],
+        [
+          1.6,
+          1.39,
+          0.5
+        ]
+      ],
+      "size_m": [
+        0.28,
+        0.3,
+        0.1
+      ],
+      "note": "VehiclePart, Offset (0.0, -4.4, -28.2), PartMotion(Screw) about z, Blades 3, Then the motor's swing"
+    }
+  ],
+  "tris_drawn_total": 928
+}

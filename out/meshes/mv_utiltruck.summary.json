@@ -1,0 +1,325 @@
+{
+  "vehicle": "mv_utiltruck",
+  "units": "10 cm; VF space x left, y up, z forward",
+  "material": "StaticObject",
+  "preview": "previews/mv_utiltruck.png",
+  "layout": {
+    "size": [
+      21,
+      8,
+      46
+    ],
+    "ground_y": -8.7,
+    "wheel_radius": 4.3,
+    "wheel_width": 3.0,
+    "wheels": [
+      {
+        "hub": [
+          8.3,
+          -4.4,
+          14.5
+        ],
+        "mirrored": false,
+        "steers": true,
+        "driven": true
+      },
+      {
+        "hub": [
+          -8.3,
+          -4.4,
+          14.5
+        ],
+        "mirrored": true,
+        "steers": true,
+        "driven": true
+      },
+      {
+        "hub": [
+          8.3,
+          -4.4,
+          -14.0
+        ],
+        "mirrored": false,
+        "steers": false,
+        "driven": true
+      },
+      {
+        "hub": [
+          -8.3,
+          -4.4,
+          -14.0
+        ],
+        "mirrored": true,
+        "steers": false,
+        "driven": true
+      }
+    ],
+    "wheel_mount_note": "mount = hub + 1.8 in y with the default Travel/Rest",
+    "seats": [
+      {
+        "name": "Driver",
+        "feet": [
+          -4.6,
+          -4.0,
+          -1.5
+        ],
+        "driver": true,
+        "side": -1
+      },
+      {
+        "name": "Passenger",
+        "feet": [
+          4.6,
+          -4.0,
+          -1.5
+        ],
+        "side": 1
+      },
+      {
+        "name": "Rear right",
+        "feet": [
+          -4.6,
+          -4.0,
+          -10.5
+        ],
+        "side": -1
+      },
+      {
+        "name": "Rear left",
+        "feet": [
+          4.6,
+          -4.0,
+          -10.5
+        ],
+        "side": 1
+      },
+      {
+        "name": "Gunner",
+        "feet": [
+          0.0,
+          -1.0,
+          -6.0
+        ],
+        "secured": false,
+        "pose": "stand",
+        "note": "stands on a step in the roof ring, shoulders out; works the turret at TURRET_PIVOT"
+      }
+    ],
+    "steer": {
+      "pivot": [
+        -4.6,
+        4.6,
+        3.8
+      ],
+      "axis": [
+        0,
+        0.75,
+        -0.66
+      ]
+    },
+    "turret_pivot": [
+      0.0,
+      12.0,
+      -5.5
+    ],
+    "suggested_boxes": [
+      {
+        "centre": [
+          0,
+          8.5,
+          -5.0
+        ],
+        "size": [
+          20,
+          9,
+          17
+        ],
+        "what": "cab over the physics box"
+      }
+    ],
+    "medium": "ground"
+  },
+  "meshes": [
+    {
+      "file": "meshes/mv_utiltruck_body.mesh",
+      "origin_in_vehicle": [
+        0,
+        0,
+        0
+      ],
+      "copies_drawn": 1,
+      "tris": 888,
+      "materials": [
+        "StaticObject"
+      ],
+      "kb_summary": [
+        {
+          "name": "mv_utiltruck_body",
+          "tris": 888,
+          "materials": [
+            "StaticObject"
+          ],
+          "size_m": [
+            21.633,
+            49.4,
+            17.8
+          ]
+        }
+      ],
+      "bounds_game_units": [
+        [
+          -10.83,
+          -4.8,
+          -24.4
+        ],
+        [
+          10.8,
+          13.0,
+          25.0
+        ]
+      ],
+      "size_m": [
+        2.16,
+        1.78,
+        4.94
+      ],
+      "note": "VehiclePart, Offset 0"
+    },
+    {
+      "file": "meshes/mv_utiltruck_wheel.mesh",
+      "origin_in_vehicle": [
+        0,
+        0,
+        0
+      ],
+      "copies_drawn": 4,
+      "tris": 220,
+      "materials": [
+        "StaticObject"
+      ],
+      "kb_summary": [
+        {
+          "name": "mv_utiltruck_wheel",
+          "tris": 220,
+          "materials": [
+            "StaticObject"
+          ],
+          "size_m": [
+            3.0,
+            8.384,
+            8.6
+          ]
+        }
+      ],
+      "bounds_game_units": [
+        [
+          -1.5,
+          -4.3,
+          -4.19
+        ],
+        [
+          1.5,
+          4.3,
+          4.19
+        ]
+      ],
+      "size_m": [
+        0.3,
+        0.86,
+        0.84
+      ],
+      "note": "WheelDefinition.Mesh; MeshSize = (4.3, 3.0); Mirrored on the -x wheels"
+    },
+    {
+      "file": "meshes/mv_utiltruck_steer.mesh",
+      "origin_in_vehicle": [
+        0,
+        0,
+        0
+      ],
+      "copies_drawn": 1,
+      "tris": 108,
+      "materials": [
+        "StaticObject"
+      ],
+      "kb_summary": [
+        {
+          "name": "mv_utiltruck_steer",
+          "tris": 108,
+          "materials": [
+            "StaticObject"
+          ],
+          "size_m": [
+            4.32,
+            3.805,
+            3.634
+          ]
+        }
+      ],
+      "bounds_game_units": [
+        [
+          -6.76,
+          2.42,
+          2.18
+        ],
+        [
+          -2.44,
+          6.05,
+          5.98
+        ]
+      ],
+      "size_m": [
+        0.43,
+        0.36,
+        0.38
+      ],
+      "note": "VehiclePart with PartMotion(Steer), Pivot (-4.6, 4.6, 3.8), Axis (0, 0.75, -0.66), modelled in place"
+    },
+    {
+      "file": "meshes/mv_utiltruck_turret.mesh",
+      "origin_in_vehicle": [
+        0.0,
+        12.0,
+        -5.5
+      ],
+      "copies_drawn": 1,
+      "tris": 200,
+      "materials": [
+        "StaticObject"
+      ],
+      "kb_summary": [
+        {
+          "name": "mv_utiltruck_turret",
+          "tris": 200,
+          "materials": [
+            "StaticObject"
+          ],
+          "size_m": [
+            7.409,
+            10.309,
+            5.9
+          ]
+        }
+      ],
+      "bounds_game_units": [
+        [
+          -3.7,
+          0.9,
+          -3.8
+        ],
+        [
+          3.7,
+          6.8,
+          6.51
+        ]
+      ],
+      "size_m": [
+        0.74,
+        0.59,
+        1.03
+      ],
+      "note": "roof ring + shield, origin at the ring's pivot (0.0, 12.0, -5.5): a VehicleMount / carriage Turning part; the gun itself comes from the weapon component"
+    }
+  ],
+  "tris_drawn_total": 2076
+}
