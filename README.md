@@ -1,6 +1,8 @@
 # Meitou-Vehicles
 
-Low-poly vehicles for Kenshi on Meitou, driven by the Vehicle Framework (VF) Workshop mod. The **open runabout** is a playable mod (`meitou-vehicles`, needs VF 0.5.1 or a later 0.5; built and checked headlessly against Meitou 0.50.0 and VF 0.5.1; **not yet tried in game**). The other four vehicles are blockouts only. Nothing has textures of its own.
+**Requires the Meitou client. This is not a vanilla Kenshi mod.**
+
+Low-poly vehicles for Kenshi on Meitou, driven by the Vehicle Framework (VF) Workshop mod. The **open runabout** is a playable mod (`meitou-vehicles`, needs VF 0.5.1 or a later 0.5; built and checked headlessly against Meitou 0.52.0 and VF 0.5.1; **not yet tried in game**). The other four vehicles are blockouts only. Nothing has textures of its own.
 
 ## The runabout
 
