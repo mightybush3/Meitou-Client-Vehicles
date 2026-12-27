@@ -4,6 +4,21 @@
 
 Low-poly vehicles for Kenshi on Meitou, driven by the Vehicle Framework (VF) Workshop mod. The **open runabout** is a playable mod (`meitou-vehicles`, needs Meitou 0.53.0 or later and VF 0.5.1 or a later 0.5; built and checked headlessly against Meitou 0.53.0 and VF 0.5.2; **not yet tried in game**). The other four vehicles are blockouts only. Nothing has textures of its own.
 
+## About this project: AI made
+
+All of the code in this repository was written by AI, and it's heavily vibe coded. Most of the ideas, design and
+balancing are mine.
+
+It's 100% open source. Anyone, human or otherwise, is free to use it, change it and build on it under the terms in
+[LICENSE](LICENSE).
+
+Two favors I'd ask, though they aren't conditions:
+
+- **Credit me** with a link to this repository if you use my ideas.
+- **Show me what you make.** Open an issue here with a link, so I can follow your progress.
+
+If you can do what the AI and I are doing, but 10x better, please do. I'd love to see it.
+
 ## The runabout
 
 A chassis (450 kg) with five slots:
@@ -101,7 +116,7 @@ AGPL-3.0 (`LICENSE`), because the mod links VF. No VF or Mad Beep code, meshes o
 
 - Meitou Vehicle Framework and Mad Beep by deseven (Ivan Novohatski, https://d7.wtf/), AGPL-3.0. VF is used unmodified, built from
   source or taken from the Workshop, and referenced only. VF's own third-party notices are in its `mod/THIRD_PARTY_NOTICES.md`.
-- Meitou Client (the engine) by VlcekM, GPL-3.0.
+- [Meitou Client](https://github.com/VlcekM/MeitouClient) (the engine) by VlcekM, GPL-3.0.
 
 ## The blockouts
 
