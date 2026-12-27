@@ -3,7 +3,7 @@
   "id": "meitou-vehicles",
   "apiVersion": 10,
   "version": "0.1.0",
-  "gameVersion": ">=0.52.0 <0.53.0",
+  "gameVersion": ">=0.53.0",
   "assemblies": ["MeitouVehicles.dll"],
   "entry": "MeitouVehicles.VehiclesMod",
   "dependencies": [{ "id": "VehicleFramework", "version": ">=0.5.1 <0.6.0" }],
